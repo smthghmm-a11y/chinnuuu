@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes:wght@400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffe5f0 0%, #fff0f5 100%);
+            color: #6b4c5c;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* LOADING SCREEN */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffe5f0 0%, #fff0f5 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 0.8s ease;
+        }
+
+        .loading-screen.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .heart-pulse {
+            font-size: 5rem;
+            animation: pulse 1.5s infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* SECTIONS */
+        .section {
+            display: none;
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ENVELOPE SECTION */
+        .envelope-wrapper {
+            position: relative;
+        }
+
+        .envelope {
+            background: linear-gradient(135deg, #ffc0d9 0%, #ffb3d0 100%);
+            border-radius: 20px;
+            padding: 50px 30px;
+            box-shadow: 0 20px 60px rgba(255, 100, 150, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .envelope:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(255, 100, 150, 0.4);
+        }
+
+        .envelope-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .envelope-text {
+            font-size: 2rem;
+            color: #d63384;
+            font-family: 'Great Vibes', cursive;
+            margin-bottom: 10px;
+        }
+
+        .envelope-subtitle {
+            font-size: 0.95rem;
+            color: #8b5a8e;
+            line-height: 1.5;
+        }
+
+        .admin-logo {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity 0.3s ease;
+        }
+
+        .admin-logo:hover {
+            opacity: 1;
+        }
+
+        /* INTRO SECTION */
+        .intro-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 50px 30px;
+            box-shadow: 0 20px 60px rgba(255, 100, 150, 0.2);
+        }
+
+        .intro-title {
+            font-size: 2.5rem;
+            color: #d63384;
+            margin-bottom: 20px;
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .intro-message {
+            font-size: 1.1rem;
+            color: #6b4c5c;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            min-height: 120px;
+        }
+
+        /* TYPEWRITER EFFECT */
+        .typewriter-text {
+            position: relative;
+            display: inline-block;
+        }
+
+        .typewriter-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background-color: #d63384;
+            margin-left: 2px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* MUTE BUTTON */
+        .mute-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 20, 147, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: none;
+        }
+
+        .mute-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(255, 20, 147, 0.4);
+        }
+
+        .mute-button.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 600px) {
+            .mute-button {
+                width: 45px;
+                height: 45px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 1.2rem;
+            }
+        }
+
+        /* FLOWERS SECTION */
+        .flowers-container {
+            width: 100%;
+        }
+
+        .flowers-title {
+            font-size: 2rem;
+            color: #d63384;
+            margin-bottom: 20px;
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .flowers-counter {
+            font-size: 1.2rem;
+            color: #8b5a8e;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .flowers-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .flower {
+            font-size: 3rem;
+            padding: 20px;
+            cursor: pointer;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .flower:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .flower.picked {
+            background: linear-gradient(135deg, #ffe5f0 0%, #fff0f5 100%);
+            animation: pickFlower 0.5s ease;
+        }
+
+        @keyframes pickFlower {
+            0% { transform: scale(0.8); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* FLOWER QUOTE MODAL */
+        .flower-quote {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(255, 100, 150, 0.2);
+            margin-top: 20px;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .flower-quote-text {
+            font-size: 1.3rem;
+            color: #d63384;
+            font-style: italic;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .flower-quote-close {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .flower-quote-close:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 20, 147, 0.4);
+        }
+
+        /* CAKE SECTION */
+        .cake-section-wrapper {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffe5f0 0%, #fff0f5 100%);
+        }
+
+        .cake-image-container {
+            width: 100%;
+            max-width: 360px;
+            aspect-ratio: 9 / 16;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(255, 100, 150, 0.3);
+            background: linear-gradient(135deg, #ffe5f0 0%, #fff0f5 100%);
+        }
+
+        .cake-image-display {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes cakeFadeOut {
+            from {
+                opacity: 1;
+                transform: scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+        }
+
+        @keyframes slideInFromLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideOutToLeft {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+        }
+
+        @keyframes slideInFromRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .cake-button-overlay {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.3);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .cake-button-overlay:hover {
+            transform: translateX(-50%) translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 20, 147, 0.4);
+        }
+
+        .cake-button-overlay.hidden {
+            display: none;
+        }
+
+        /* FINAL MESSAGE SECTION - IMAGE ONLY */
+        .final-section-wrapper {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .final-image-container {
+            width: 100%;
+            max-width: 360px;
+            aspect-ratio: 9 / 16;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(255, 100, 150, 0.3);
+            background: linear-gradient(135deg, #ffe5f0 0%, #fff0f5 100%);
+        }
+
+        .final-image-display {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+
+
+
+        /* FINAL MESSAGE SECTION */
+        .final-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 50px 30px;
+            box-shadow: 0 20px 60px rgba(255, 100, 150, 0.2);
+        }
+
+        .final-title {
+            font-size: 3rem;
+            color: #d63384;
+            margin-bottom: 20px;
+            font-family: 'Great Vibes', cursive;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 10px rgba(255, 20, 147, 0.3); }
+            50% { text-shadow: 0 0 30px rgba(255, 20, 147, 0.6); }
+        }
+
+        .final-message {
+            font-size: 1.2rem;
+            color: #6b4c5c;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        /* BUTTONS */
+        .btn {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 20, 147, 0.4);
+        }
+
+        .btn.hidden {
+            display: none;
+        }
+
+        /* PREMIUM FINAL CARD WITH IMAGE */
+        .final-card-premium {
+            background: rgba(20, 10, 40, 0.7);
+            backdrop-filter: blur(20px);
+            border: 2px solid;
+            border-image: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%) 1;
+            border-radius: 28px;
+            padding: 40px;
+            box-shadow: 0 0 50px rgba(255, 105, 180, 0.3),
+                        inset 0 0 30px rgba(255, 105, 180, 0.1);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            max-width: 1000px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .final-text-premium {
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .final-title {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: slideInLeft 0.8s ease;
+        }
+
+        .final-message {
+            font-size: 1.1rem;
+            color: #e0e0e0;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            animation: slideInLeft 0.8s ease 0.2s both;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .final-image-premium {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: slideInRight 0.8s ease 0.2s both;
+        }
+
+        .birthday-girl-img {
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            border-radius: 20px;
+            object-fit: cover;
+            box-shadow: 0 0 30px rgba(255, 105, 180, 0.4),
+                        0 20px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 105, 180, 0.3);
+        }
+
+        /* Floating hearts for final section */
+        .floating-hearts-final {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-heart-final {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: float-up 6s infinite ease-in;
+        }
+
+        .floating-heart-final:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .floating-heart-final:nth-child(2) { left: 20%; animation-delay: 1s; }
+        .floating-heart-final:nth-child(3) { left: 50%; animation-delay: 2s; }
+        .floating-heart-final:nth-child(4) { left: 80%; animation-delay: 1.5s; }
+        .floating-heart-final:nth-child(5) { left: 90%; animation-delay: 2.5s; }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.4;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .final-card-premium {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 30px 20px;
+            }
+
+            .final-title {
+                font-size: 2.5rem;
+            }
+
+            .final-message {
+                font-size: 1rem;
+            }
+
+            .birthday-girl-img {
+                max-width: 280px;
+            }
+
+            .final-text-premium {
+                text-align: center;
+            }
+        }
+
+        /* FLOATING HEARTS */
+        .floating-heart {
+            position: fixed;
+            font-size: 2rem;
+            animation: float 6s ease-in infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh);
+            }
+        }
+
+        /* ADMIN MODAL */
+        .admin-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .admin-modal.show {
+            display: flex;
+        }
+
+        .admin-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .admin-title {
+            font-size: 2rem;
+            color: #d63384;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .admin-section {
+            margin-bottom: 25px;
+        }
+
+        .admin-label {
+            font-weight: 600;
+            color: #6b4c5c;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .admin-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ffe5f0;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .admin-input:focus {
+            outline: none;
+            border-color: #ff69b4;
+            box-shadow: 0 0 10px rgba(255, 105, 180, 0.3);
+        }
+
+        .admin-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .admin-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .admin-btn-save {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: white;
+        }
+
+        .admin-btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.3);
+        }
+
+        .admin-btn-close {
+            background: #f0f0f0;
+            color: #6b4c5c;
+        }
+
+        .admin-btn-close:hover {
+            background: #e0e0e0;
+        }
+
+        /* PASSWORD MODAL */
+        .password-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 10001;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .password-modal.show {
+            display: flex;
+        }
+
+        .password-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .password-title {
+            font-size: 1.8rem;
+            color: #d63384;
+            margin-bottom: 20px;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ffe5f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .password-input:focus {
+            outline: none;
+            border-color: #ff69b4;
+            box-shadow: 0 0 10px rgba(255, 105, 180, 0.3);
+        }
+
+        .password-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .password-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .password-btn-submit {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: white;
+        }
+
+        .password-btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.3);
+        }
+
+        .password-btn-cancel {
+            background: #f0f0f0;
+            color: #6b4c5c;
+        }
+
+        .password-btn-cancel:hover {
+            background: #e0e0e0;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .flowers-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 10px;
+            }
+
+            .flower {
+                font-size: 2rem;
+                padding: 10px;
+            }
+
+            .cake-container {
+                max-width: 90vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- MUTE BUTTON -->
+    <button class="mute-button" id="muteButton" onclick="toggleMute()">🔊</button>
+
+    <!-- LOADING SCREEN -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="heart-pulse">❤️</div>
+        <p>Preparing something special...</p>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+        <!-- ENVELOPE SECTION -->
+        <div class="section active" id="envelopeSection">
+            <div class="envelope-wrapper">
+                <div class="admin-logo" onclick="openPasswordModal()">🎂</div>
+                <div class="envelope" onclick="goToIntro()">
+                    <div class="envelope-icon">💌</div>
+                    <div class="envelope-text">For You...</div>
+                    <div class="envelope-subtitle">
+                        A tiny surprise is waiting for you...
+                        <br><br>
+                        Click to open ❤️
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- INTRO SECTION -->
+        <div class="section" id="introSection">
+            <div class="intro-card">
+                <div class="intro-title">Hey Cutie! 🌸</div>
+                <div class="intro-message" id="introMessage">
+                    Before you open this, I just wanted to tell you something...
+                    <br><br>
+                    You have this adorable way of making ordinary moments feel special. Your innocent smile, your sweet nature, and the little things you do make the world a bit brighter.
+                    <br><br>
+                    So take a tiny pause, smile for a second, and open this surprise made especially for you. ✨
+                </div>
+                <button class="btn" onclick="goToFlowers()">Continue 💝</button>
+            </div>
+        </div>
+
+        <!-- FLOWERS SECTION -->
+        <div class="section" id="flowersSection">
+            <div class="flowers-container">
+                <div class="flowers-title">Pick All Flowers ❤️</div>
+                <div class="flowers-counter">Picked: <span id="flowerCount">0</span>/8</div>
+                <div class="flowers-grid" id="flowersGrid">
+                    <div class="flower" onclick="pickFlower(0, this)">🌸</div>
+                    <div class="flower" onclick="pickFlower(1, this)">🌹</div>
+                    <div class="flower" onclick="pickFlower(2, this)">🌻</div>
+                    <div class="flower" onclick="pickFlower(3, this)">🌷</div>
+                    <div class="flower" onclick="pickFlower(4, this)">🌺</div>
+                    <div class="flower" onclick="pickFlower(5, this)">🌼</div>
+                    <div class="flower" onclick="pickFlower(6, this)">💐</div>
+                    <div class="flower" onclick="pickFlower(7, this)">🥀</div>
+                </div>
+                <div id="flowerQuoteContainer"></div>
+                <button class="btn hidden" id="flowersNextBtn" onclick="goToCake()">Next Surprise 🎉</button>
+            </div>
+        </div>
+
+        <!-- CAKE SECTION -->
+        <div class="section" id="cakeSection">
+            <div class="cake-section-wrapper">
+                <div class="cake-image-container">
+                    <img src="cake-section.png" alt="Birthday Cake" class="cake-image-display" id="cakeImageDisplay">
+                    <button class="cake-button-overlay" id="cakeBtn" onclick="blowCandles()">Blow ❤️</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FINAL MESSAGE SECTION -->
+        <div class="section" id="finalSection">
+            <div class="final-section-wrapper">
+                <div class="final-image-container" onclick="replay()" style="cursor: pointer;">
+                    <img src="final-message.png" alt="Final Message" class="final-image-display" id="finalImageDisplay">
+                </div>
+            </div>
+            <!-- Hidden element for admin system -->
+            <div id="finalMessage" style="display: none;">
+                You deserve all the happiness in the world!
+                <br><br>
+                Thank you for being such an amazing person. Here's to making more beautiful memories together! 💝
+            </div>
+        </div>
+    </div>
+
+    <!-- PASSWORD MODAL -->
+    <div class="password-modal" id="passwordModal">
+        <div class="password-content">
+            <div class="password-title">Admin Access</div>
+            <input type="password" class="password-input" id="passwordInput" placeholder="Enter password" onkeypress="if(event.key==='Enter') checkPassword()">
+            <div class="password-buttons">
+                <button class="password-btn password-btn-submit" onclick="checkPassword()">Enter</button>
+                <button class="password-btn password-btn-cancel" onclick="closePasswordModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN MODAL -->
+    <div class="admin-modal" id="adminModal">
+        <div class="admin-content">
+            <div class="admin-title">Admin Edit Mode</div>
+
+            <!-- Intro Message -->
+            <div class="admin-section">
+                <label class="admin-label">Intro Message:</label>
+                <textarea class="admin-input" id="adminIntroMsg" rows="4"></textarea>
+            </div>
+
+            <!-- Flower Quotes -->
+            <div class="admin-section">
+                <label class="admin-label">Flower Quotes (one per line):</label>
+                <textarea class="admin-input" id="adminFlowerQuotes" rows="8"></textarea>
+            </div>
+
+            <!-- Final Message -->
+            <div class="admin-section">
+                <label class="admin-label">Final Message:</label>
+                <textarea class="admin-input" id="adminFinalMsg" rows="4"></textarea>
+            </div>
+
+            <!-- Buttons -->
+            <div class="admin-buttons">
+                <button class="admin-btn admin-btn-save" onclick="saveAdminChanges()">Save Changes</button>
+                <button class="admin-btn admin-btn-close" onclick="closeAdminModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let pickedFlowers = new Set();
+        const CORRECT_PASSWORD = 'birthday2026';
+
+        // Audio system variables
+        let backgroundAudio = null;
+        let isAudioPlaying = false;
+        let isAudioMuted = false;
+        let typewriterInProgress = false;
+
+        // Default flower quotes
+        let flowerQuotes = [
+            "Your smile can brighten even the dullest day. ❤️",
+            "Stay as sweet and innocent as you are. 🌸",
+            "You make ordinary moments feel special. ✨",
+            "You have a heart that's kind and beautiful. 💝",
+            "Never stop believing in yourself. 🌟",
+            "You deserve all the happiness in the world. 🎉",
+            "Keep smiling—it's your superpower. 😊",
+            "Happy Birthday, Cutie! Always stay amazing. 🎂"
+        ];
+
+        // Load data from localStorage
+        function loadData() {
+            const saved = localStorage.getItem('birthdayData');
+            if (saved) {
+                const data = JSON.parse(saved);
+                flowerQuotes = data.flowerQuotes || flowerQuotes;
+                document.getElementById('introMessage').innerHTML = data.introMsg || document.getElementById('introMessage').innerHTML;
+                document.getElementById('finalMessage').innerHTML = data.finalMsg || document.getElementById('finalMessage').innerHTML;
+            }
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            const data = {
+                flowerQuotes: flowerQuotes,
+                introMsg: document.getElementById('introMessage').innerHTML,
+                finalMsg: document.getElementById('finalMessage').innerHTML
+            };
+            localStorage.setItem('birthdayData', JSON.stringify(data));
+        }
+
+        // Hide loading screen
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loadingScreen').classList.add('hide');
+            }, 2000);
+        });
+
+        // Start floating hearts
+        function startFloatingHearts() {
+            setInterval(function() {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '100vh';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                document.body.appendChild(heart);
+                setTimeout(function() {
+                    heart.remove();
+                }, 7000);
+            }, 1000);
+        }
+
+        startFloatingHearts();
+        loadData();
+
+        // Navigation functions
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(function(section) {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function goToIntro() {
+            showSection('introSection');
+            startBackgroundMusic();
+            typewriterIntroMessage();
+        }
+
+        function goToFlowers() {
+            showSection('flowersSection');
+        }
+
+        function goToCake() {
+            showSection('cakeSection');
+        }
+
+        function goToFinal() {
+            showSection('finalSection');
+        }
+
+        // Pick flower and show quote
+        function pickFlower(index, element) {
+            if (!pickedFlowers.has(index)) {
+                pickedFlowers.add(index);
+                element.classList.add('picked');
+                document.getElementById('flowerCount').textContent = pickedFlowers.size;
+
+                // Show quote
+                showFlowerQuote(index);
+
+                if (pickedFlowers.size === 8) {
+                    document.getElementById('flowersNextBtn').classList.remove('hidden');
+                }
+            }
+        }
+
+        // Show flower quote
+        function showFlowerQuote(index) {
+            const container = document.getElementById('flowerQuoteContainer');
+            container.innerHTML = `
+                <div class="flower-quote">
+                    <div class="flower-quote-text">"${flowerQuotes[index]}"</div>
+                    <button class="flower-quote-close" onclick="closeFlowerQuote()">Close</button>
+                </div>
+            `;
+        }
+
+        // Close flower quote
+        function closeFlowerQuote() {
+            document.getElementById('flowerQuoteContainer').innerHTML = '';
+        }
+
+        // Blow candles
+        function blowCandles() {
+            const cakeImage = document.getElementById('cakeImageDisplay');
+            const button = document.getElementById('cakeBtn');
+
+            // Hide button and add animation
+            button.classList.add('hidden');
+            
+            // Add a candle-blowing animation effect
+            cakeImage.style.animation = 'none';
+            setTimeout(() => {
+                cakeImage.style.animation = 'cakeFadeOut 0.8s ease forwards';
+            }, 10);
+
+            // Transition to final section after animation
+            setTimeout(function() {
+                goToFinal();
+            }, 800);
+        }
+
+        // Replay
+        function replay() {
+            pickedFlowers.clear();
+            document.querySelectorAll('.flower').forEach(function(flower) {
+                flower.classList.remove('picked');
+            });
+            document.getElementById('flowerCount').textContent = '0';
+            document.getElementById('flowerQuoteContainer').innerHTML = '';
+            document.getElementById('flowersNextBtn').classList.add('hidden');
+            document.getElementById('cakeBtn').classList.remove('hidden');
+            const cakeImage = document.getElementById('cakeImageDisplay');
+            if (cakeImage) {
+                cakeImage.style.animation = 'fadeIn 0.8s ease';
+            }
+            showSection('envelopeSection');
+        }
+
+        // Admin functions
+        function openPasswordModal() {
+            document.getElementById('passwordModal').classList.add('show');
+            document.getElementById('passwordInput').focus();
+        }
+
+        function closePasswordModal() {
+            document.getElementById('passwordModal').classList.remove('show');
+            document.getElementById('passwordInput').value = '';
+        }
+
+        function checkPassword() {
+            const password = document.getElementById('passwordInput').value;
+            if (password === CORRECT_PASSWORD) {
+                closePasswordModal();
+                openAdminModal();
+            } else {
+                alert('Incorrect password!');
+                document.getElementById('passwordInput').value = '';
+            }
+        }
+
+        function openAdminModal() {
+            document.getElementById('adminIntroMsg').value = document.getElementById('introMessage').innerHTML.replace(/<br>/g, '\n');
+            document.getElementById('adminFlowerQuotes').value = flowerQuotes.join('\n');
+            document.getElementById('adminFinalMsg').value = document.getElementById('finalMessage').innerHTML.replace(/<br>/g, '\n');
+            document.getElementById('adminModal').classList.add('show');
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.remove('show');
+        }
+
+        function saveAdminChanges() {
+            const introMsg = document.getElementById('adminIntroMsg').value.replace(/\n/g, '<br>');
+            const flowerQuotesText = document.getElementById('adminFlowerQuotes').value.split('\n').filter(q => q.trim());
+            const finalMsg = document.getElementById('adminFinalMsg').value.replace(/\n/g, '<br>');
+
+            document.getElementById('introMessage').innerHTML = introMsg;
+            flowerQuotes = flowerQuotesText;
+            document.getElementById('finalMessage').innerHTML = finalMsg;
+
+            saveData();
+            alert('Changes saved successfully!');
+            closeAdminModal();
+        }
+
+        // ===== AUDIO SYSTEM =====
+        function startBackgroundMusic() {
+            if (isAudioPlaying) return;
+            
+            if (!backgroundAudio) {
+                backgroundAudio = new Audio('background-music.mp3');
+                backgroundAudio.loop = true;
+                backgroundAudio.volume = 0.25;
+            }
+            
+            backgroundAudio.play().catch(err => console.log('Audio play failed:', err));
+            isAudioPlaying = true;
+            document.getElementById('muteButton').classList.add('active');
+            updateMuteButtonIcon();
+        }
+
+        function toggleMute() {
+            if (!isAudioPlaying) return;
+            
+            isAudioMuted = !isAudioMuted;
+            if (backgroundAudio) {
+                backgroundAudio.volume = isAudioMuted ? 0 : 0.25;
+            }
+            updateMuteButtonIcon();
+        }
+
+        function updateMuteButtonIcon() {
+            const button = document.getElementById('muteButton');
+            button.textContent = isAudioMuted ? '🔇' : '🔊';
+        }
+
+        // ===== TYPEWRITER EFFECT =====
+        function typewriterIntroMessage() {
+            const introElement = document.getElementById('introMessage');
+            if (!introElement) return;
+            
+            const originalHTML = introElement.innerHTML;
+            const sentences = originalHTML.split(/<br><br>/g).map(s => s.trim()).filter(s => s);
+            
+            const continueBtn = document.querySelector('[onclick="goToFlowers()"]');
+            if (continueBtn) continueBtn.disabled = true;
+            
+            typewriterInProgress = true;
+            introElement.innerHTML = '';
+            
+            let sentenceIndex = 0;
+            
+            function typeNextSentence() {
+                if (sentenceIndex >= sentences.length) {
+                    if (continueBtn) continueBtn.disabled = false;
+                    typewriterInProgress = false;
+                    return;
+                }
+                
+                const sentence = sentences[sentenceIndex];
+                let charIndex = 0;
+                
+                const sentenceDiv = document.createElement('div');
+                introElement.appendChild(sentenceDiv);
+                
+                function typeCharacter() {
+                    if (charIndex < sentence.length) {
+                        sentenceDiv.innerHTML = sentence.substring(0, charIndex + 1) + '<span class="typewriter-cursor"></span>';
+                        charIndex++;
+                        setTimeout(typeCharacter, 30);
+                    } else {
+                        sentenceDiv.innerHTML = sentence + '<span class="typewriter-cursor"></span>';
+                        sentenceIndex++;
+                        
+                        setTimeout(() => {
+                            sentenceDiv.innerHTML = sentence;
+                            if (sentenceIndex < sentences.length) {
+                                introElement.appendChild(document.createElement('br'));
+                                introElement.appendChild(document.createElement('br'));
+                            }
+                            typeNextSentence();
+                        }, 800);
+                    }
+                }
+                
+                typeCharacter();
+            }
+            
+            typeNextSentence();
+        }
+
+        // ===== REPLAY FUNCTION UPDATE =====
+        const originalReplay = window.replay || function() {};
+        function replay() {
+            pickedFlowers.clear();
+            document.querySelectorAll('.flower').forEach(function(flower) {
+                flower.classList.remove('picked');
+            });
+            document.getElementById('flowerCount').textContent = '0';
+            document.getElementById('flowerQuoteContainer').innerHTML = '';
+            document.getElementById('flowersNextBtn').classList.add('hidden');
+            document.getElementById('cakeBtn').classList.remove('hidden');
+            const cakeImage = document.getElementById('cakeImageDisplay');
+            if (cakeImage) {
+                cakeImage.style.animation = 'fadeIn 0.8s ease';
+            }
+            showSection('envelopeSection');
+            if (backgroundAudio) {
+                backgroundAudio.pause();
+                backgroundAudio.currentTime = 0;
+            }
+            isAudioPlaying = false;
+            document.getElementById('muteButton').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
